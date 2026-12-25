@@ -2,7 +2,8 @@
 -- Usage:
 --   psql -d postgres -f car_inventory.sql
 -- The script creates a local_car_inventory database (if needed), builds the cars
--- table plus CRUD helpers, and seeds it with demo data.
+-- table with its updated_at trigger, and seeds it with demo data.
+-- Running it again resets the table to that demo data.
 
 \set ON_ERROR_STOP on
 
@@ -51,9 +52,3 @@ INSERT INTO cars (vin, make, model, model_year, color, market_value) VALUES
 ('1GTN1LEC0FZ906735','GMC','Sierra 1500',2024,'Silver',49500.00),
 ('19XFC2F59JE207654','Acura','ILX',2020,'Black',26500.00),
 ('1N4BL4EV3KC123987','Nissan','Altima',2021,'Pearl White',24800.00);
-
--- Smoke-test helpers (uncomment the line you need):
--- SELECT * FROM list_cars();
--- SELECT get_car(1);
--- SELECT update_car(1,'1HGCM82633A004352','Honda','Accord Touring',2020,'Blue',23000.00);
--- SELECT delete_car(10);
